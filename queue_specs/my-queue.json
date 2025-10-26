@@ -1,0 +1,7 @@
+{
+  "name": "my-queue",
+  "created_at": "2025-10-26T04:20:48.734248800Z",
+  "visibility_timeout_seconds": 60,
+  "enable_deduplication": false,
+  "deduplication_window_seconds": 300
+}

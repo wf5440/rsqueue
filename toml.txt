@@ -1,0 +1,69 @@
+[package]
+name = "rsqueue" # 项目名称
+version = "0.1.0" # 版本号
+edition = "2021" # Rust 版本 (类似 Python 3.x, Java 版本)
+
+[dependencies]
+axum = "0.7"
+                #HTTP 服务器框架（类似于 Python 的 Flask、Node.js 的 Express）
+                #具体用途：处理 HTTP 请求/响应,定义 API 路由（GET/POST/DELETE 等）,管理网络连接
+
+tokio = { version = "1", features = ["full"] }
+                #异步运行时（类似于 JavaScript 的 Event Loop）
+                #让程序可以同时处理多个请求（不阻塞）,features = ["full"] 表示启用所有功能（定时器、文件IO、网络等）
+
+serde = { version = "1.0", features = ["derive"] }
+                #数据序列化/反序列化（类似于 Python 的 json 模块）
+                #把 Rust 结构体 ↔ JSON 互相转换,features = ["derive"] 允许用 #[derive(Serialize, Deserialize)] 自动生成转换代码
+
+serde_json = "1.0"
+                #专门处理 JSON 格式
+                #解析和生成 JSON 数据,API 请求/响应的 JSON 处理
+
+uuid = { version = "1.0", features = ["v4", "serde"] }
+                #生成唯一ID（类似于数据库的主键）
+                #为每个消息生成唯一标识符,v4：使用随机数生成 UUID,serde：支持序列化/反序列化
+
+chrono = { version = "0.4", features = ["serde"] }
+                #日期和时间处理（类似于 Python 的 datetime）
+                #记录消息创建时间、超时时间,时间计算和格式化
+                
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+                #HTTP 中间件框架
+                #cors：处理跨域请求（让网页可以访问不同域的 API）,提供超时、重试、限流等功能
+
+
+
+tracing = "0.1"
+tracing-subscriber = "0.3"
+                #结构化日志系统（比 println! 更强大）
+                #记录程序运行日志,调试和故障排查,性能分析
+
+sha2 = "0.10"
+                #加密哈希函数（生成数字指纹）
+                #计算消息内容的哈希值，用于消息去重,确保相同内容的消息不会被重复处理
+base64 = "0.22"
+                #Base64 编码/解码
+                #把二进制数据（如哈希值）转换成可读的文本格式
+prometheus = "0.13"
+                #监控指标收集（类似于统计仪表盘）
+                #统计消息数量、队列大小等指标,提供 /metrics 端点供监控系统抓取
+
+lazy_static = "1.4"
+                #延迟初始化静态变量
+                #在程序启动时初始化全局变量（如指标收集器）,避免重复创建开销大的对象
+
+[dev-dependencies]#开发依赖 (dev-dependencies)
+
+axum-test = "14.0"
+                #测试 Axum 应用的辅助工具
+                #编写 API 接口的自动化测试
+
+reqwest = { version = "0.11", features = ["json"] }
+                #HTTP 客户端（类似于 curl）
+                #在测试中模拟客户端发送请求
+
+tempfile = "3.8"
+                #创建临时文件和目录
+                #测试时创建临时的队列存储目录，测试完自动清理
